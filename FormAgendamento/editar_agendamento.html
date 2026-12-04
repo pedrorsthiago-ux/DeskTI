@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DeskTI - Editar Agendamento</title>
+
+    <link rel="stylesheet" href="/arquivos/FormAgendamento/editar_agendamento.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>DeskTI</h1>
+        <p>Editar Agendamento Técnico</p>
+    </header>
+
+    <main>
+        <a href="/painel" class="botao-voltar">← Voltar ao painel</a>
+        <h2>Atualizar agendamento</h2>
+        <p>Altere as informações necessárias abaixo.</p>
+
+        {% with mensagens = get_flashed_messages() %}
+            {% if mensagens %}
+                <div class="mensagem-erro">
+                    {% for mensagem in mensagens %}
+                        <p>{{ mensagem }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% if admin %}
+
+        <form action="/admin/editar-agendamento/{{ agendamento.id }}" method="POST">
+
+        {% else %}
+
+        <form action="/editar-agendamento/{{ agendamento.id }}" method="POST">
+
+        {% endif %}
+
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <label for="Nome">Nome:</label>
+            <input
+                type="text"
+                id="Nome"
+                name="Nome"
+                value="{{ agendamento.nome }}"
+                required
+                minlength="5"
+            >
+
+            <label for="Email">E-mail:</label>
+            <input
+                type="email"
+                id="Email"
+                name="Email"
+                value="{{ agendamento.email }}"
+                required
+            >
+
+            <label for="Matricula">Matrícula:</label>
+            <input
+                type="text"
+                id="Matricula"
+                name="Matricula"
+                value="{{ agendamento.matricula }}"
+                required
+            >
+
+            <label for="Telefone">Telefone:</label>
+            <input
+                type="text"
+                id="Telefone"
+                name="Telefone"
+                value="{{ agendamento.telefone }}"
+                required
+            >
+
+            <label for="Servico">Serviço:</label>
+            <input
+                type="text"
+                id="Servico"
+                name="Servico"
+                value="{{ agendamento.servico }}"
+                required
+            >
+
+            <label for="Data">Data:</label>
+            <input
+                type="date"
+                id="Data"
+                name="Data"
+                value="{{ agendamento.data_agendamento }}"
+                required
+            >
+
+            <label for="Horario">Horário:</label>
+            <input
+                type="time"
+                id="Horario"
+                name="Horario"
+                value="{{ agendamento.horario.strftime('%H:%M') if agendamento.horario.strftime is defined else agendamento.horario }}"
+                required
+            >
+
+            <label for="Descricao">Descrição:</label>
+            <textarea
+                id="Descricao"
+                name="Descricao"
+                required
+                maxlength="900"
+            >{{ agendamento.descricao }}</textarea>
+
+            <button type="submit">Salvar alterações</button>
+
+            {% if admin %}
+                <a href="/admin/agendamentos">Cancelar</a>
+            {% else %}
+                <a href="/meus-agendamentos">Cancelar</a>
+            {% endif %}
+
+        </form>
+
+    </main>
+
+</body>
+
+</html>

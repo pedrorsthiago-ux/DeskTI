@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DeskTI - Painel Principal</title>
+
+    <link rel="stylesheet" href="/arquivos/Painel/painel.css">
+</head>
+
+<body>
+
+    <header class="cabecalho">
+
+        <div class="identidade">
+            <h1>Desk<span>TI</span></h1>
+            <p>Central de Atendimento</p>
+        </div>
+
+        <div class="usuario">
+
+            <div class="usuario-info">
+
+                {% if tipo_usuario == "Aluno" %}
+                    <strong>Aluno</strong>
+                    <span>Estudante</span>
+                {% else %}
+                    <strong>{{ nome }}</strong>
+                    <span>{{ tipo_usuario }}</span>
+                {% endif %}
+
+            </div>
+
+            <form action="/sair" method="POST">
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="{{ csrf_token() }}"
+                >
+
+                <button type="submit" class="botao-sair">
+                    Sair
+                </button>
+            </form>
+
+        </div>
+
+    </header>
+
+    <main class="conteudo">
+
+        <section class="boas-vindas">
+
+            <p class="subtitulo">PAINEL PRINCIPAL</p>
+
+            {% if tipo_usuario == "Aluno" %}
+                <h2>Olá, Aluno!</h2>
+            {% else %}
+                <h2>Olá, {{ nome }}!</h2>
+            {% endif %}
+
+            <p>
+                Bem-vindo ao DeskTI. Aqui você pode acessar
+                os serviços disponíveis para seu perfil.
+            </p>
+
+        </section>
+
+        {% if tipo_usuario == "Administrador" %}
+
+        <!-- ÁREA DO ADMINISTRADOR -->
+
+        <section class="secao administrativa">
+
+            <div class="titulo-secao">
+                <h2>Área administrativa</h2>
+
+                <p>
+                    Consulte e acompanhe os registros dos usuários.
+                </p>
+            </div>
+
+            <div class="grade-cartoes">
+
+                <a href="/admin/agendamentos" class="cartao">
+
+                    <div class="icone">📅</div>
+
+                    <h3>Consultar agendamentos</h3>
+
+                    <p>
+                        Visualize os agendamentos de todos os usuários.
+                    </p>
+
+                    <span>Acessar →</span>
+
+                </a>
+
+                <a href="/admin/solicitacoes" class="cartao">
+
+                    <div class="icone">📝</div>
+
+                    <h3>Consultar solicitações</h3>
+
+                    <p>
+                        Visualize as solicitações de todos os usuários.
+                    </p>
+
+                    <span>Acessar →</span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+        {% elif tipo_usuario == "Aluno" %}
+
+        <!-- ÁREA DO ALUNO -->
+
+        <section class="secao">
+
+            <div class="titulo-secao">
+                <h2>Serviços disponíveis</h2>
+
+                <p>
+                    Escolha o serviço que deseja acessar.
+                </p>
+            </div>
+
+            <div class="grade-cartoes">
+
+                <a href="/agendamento" class="cartao">
+
+                    <div class="icone">📅</div>
+
+                    <h3>Agendar horário</h3>
+
+                    <p>
+                        Solicite um atendimento da equipe de TI.
+                    </p>
+
+                    <span>Acessar →</span>
+
+                </a>
+
+                <a href="/equipamentos" class="cartao">
+
+                    <div class="icone">💻</div>
+
+                    <h3>Solicitar equipamento</h3>
+
+                    <p>
+                        Solicite reservas ou relate problemas.
+                    </p>
+
+                    <span>Acessar →</span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+        {% else %}
+
+        <section class="secao">
+
+            <div class="titulo-secao">
+                <h2>Perfil não identificado</h2>
+
+                <p>
+                    Não foi possível identificar seu tipo de usuário.
+                    Entre em contato com o administrador.
+                </p>
+            </div>
+
+        </section>
+
+        {% endif %}
+
+    </main>
+
+    <footer>
+        <p>DeskTI © 2026 - Sistema de Atendimento de TI</p>
+    </footer>
+
+</body>
+
+</html>

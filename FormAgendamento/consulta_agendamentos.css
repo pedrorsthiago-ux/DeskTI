@@ -1,0 +1,125 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #ffaeed;
+    color: #073829;
+}
+
+header {
+    background-color: #073829;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+header h1 {
+    margin-bottom: 8px;
+}
+
+main {
+    padding: 30px;
+}
+
+main h2 {
+    margin-bottom: 10px;
+}
+
+main p {
+    margin-bottom: 20px;
+}
+
+.tabela-container {
+    width: 100%;
+    overflow-x: auto;
+    background-color: white;
+    border-radius: 10px;
+    padding: 15px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1100px;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background-color: #073829;
+    color: white;
+}
+
+tr:hover {
+    background-color: #fff0fa;
+}
+
+td a {
+    display: inline-block;
+    background-color: #0e5e4e;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 5px;
+    text-decoration: none;
+    margin-bottom: 5px;
+}
+
+td button {
+    background-color: #b83258;
+    color: white;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+td button:hover {
+    opacity: 0.85;
+}
+
+td a:hover {
+    opacity: 0.85;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 30px;
+    padding: 20px;
+}
+
+.footer p {
+    margin-top: 8px;
+}
+
+@media (max-width: 768px) {
+    main {
+        padding: 15px;
+    }
+}
+
+.botao-voltar {
+    display: block;
+    width: fit-content;
+    margin-bottom: 20px;
+    padding: 10px 16px;
+    background-color: #073829;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.botao-voltar:hover {
+    background-color: #0e5e4e;
+}

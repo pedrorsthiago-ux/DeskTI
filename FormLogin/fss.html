@@ -14,6 +14,7 @@
         <p>Faça seu login</p>
 
         <form id="loginForm" action="/login" method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
             <label>E-mail institucional</label>
             <input type="email" id="email" name="email" required>
@@ -33,4 +34,3 @@
     <script src="/arquivos/FormLogin/login.js"></script>
 </body>
 </html>
-```

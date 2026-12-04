@@ -1,4 +1,3 @@
-
 * {
     margin: 0;
     padding: 0;
@@ -7,13 +6,13 @@
 
 body {
     font-family: Arial, sans-serif;
-    background-color: #ffb9d8;
-    color: #0e5e5e;
+    background-color: #fbd3e9;
+    color: #135a61;
 }
 
 header {
-    background-color: #0e5e5e;
-    color: rgb(249, 162, 205);
+    background-color: #12615d;
+    color: #FFFFFF;
     text-align: center;
     padding: 25px;
 }
@@ -23,13 +22,13 @@ header h1 {
 }
 
 main {
-    background-color: rgb(255, 255, 255);
+    background-color: #FFFFFF;
     width: 90%;
     max-width: 700px;
     margin: 30px auto;
     padding: 25px;
     border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(7, 98, 104, 0.1);
+    box-shadow: 0 2px 8px rgba(113, 51, 77, 0.10);
 }
 
 main h2 {
@@ -43,7 +42,7 @@ main p {
 }
 
 fieldset {
-    border: 1px solid #ccc;
+    border: 1px solid #E8C4D2;
     border-radius: 8px;
     padding: 20px;
     margin-bottom: 20px;
@@ -51,7 +50,7 @@ fieldset {
 
 legend {
     font-weight: bold;
-    color: #0d7073;
+    color: #A94F73;
     padding: 0 8px;
 }
 
@@ -67,7 +66,7 @@ select,
 textarea {
     width: 100%;
     padding: 10px;
-    border: 1px solid #ccc;
+    border: 1px solid #E8C4D2;
     border-radius: 5px;
     font-size: 15px;
     font-family: Arial, sans-serif;
@@ -81,7 +80,7 @@ input:focus,
 select:focus,
 textarea:focus {
     outline: none;
-    border-color: #114a54;
+    border-color: #A94F73;
 }
 
 button {
@@ -94,13 +93,13 @@ button {
 }
 
 button[type="submit"] {
-    background-color: #0b5554;
-    color: rgb(255, 144, 190);
+    background-color: #A94F73;
+    color: #FFFFFF;
 }
 
 button[type="reset"] {
-    background-color: #0b5554;
-    color: #ff8dc2;
+    background-color: #F4DCE6;
+    color: #4f0926;
 }
 
 button:hover {
@@ -113,8 +112,8 @@ button:hover {
 }
 
 footer {
-    background-color: #0b5554;
-    color: rgb(255, 163, 211);
+    background-color: #71334D;
+    color: #FFFFFF;
     text-align: center;
     padding: 15px;
 }
@@ -129,4 +128,37 @@ footer {
         width: 100%;
         margin: 5px 0;
     }
+}
+
+.botao-voltar {
+    display: block;
+    width: fit-content;
+    margin: 0 auto 22px;
+    padding: 10px 16px;
+    background: #F4DCE6;
+    color: #6d173b;
+    border: 1px solid #E8C4D2;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.botao-voltar:hover {
+    background: #A94F73;
+    color: white;
+}
+
+.mensagem-sucesso {
+    width: 90%;
+    max-width: 700px;
+    margin: 0 auto 20px;
+    padding: 15px;
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
 }

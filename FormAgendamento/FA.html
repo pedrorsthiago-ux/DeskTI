@@ -15,10 +15,23 @@
     </header>
 
     <main>
+
+        {% with mensagens = get_flashed_messages(with_categories=true) %}
+            {% for categoria, mensagem in mensagens %}
+                <div class="mensagem-sucesso">
+                    {{ mensagem }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <a href="/painel" class="botao-voltar">Voltar ao painel</a>
+
         <h2>Agendamento De Atendimento</h2>
         <p>Preencha Os Dados Requisitados Para Agendar Um Horario</p>
 
         <form id="FormAgendamento" action="/salvar-agendamento" method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
             <fieldset>
                 <legend>Dados Do Usuario</legend>
 

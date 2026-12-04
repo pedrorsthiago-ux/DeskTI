@@ -82,3 +82,21 @@ tr:nth-child(even) {
     color: #666;
     font-size: 13px;
 }
+
+.botao-voltar {
+    display: block;
+    width: fit-content;
+    margin-bottom: 20px;
+    padding: 10px 16px;
+    background-color: #073829;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.botao-voltar:hover {
+    background-color: #0e5e4e;
+}

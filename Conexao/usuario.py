@@ -4,17 +4,18 @@ from werkzeug.security import generate_password_hash
 banco = conectar_banco()
 cursor = banco.cursor()
 
-nome = "Usuario Teste"
-email = "teste@deskti.com"
-senha = generate_password_hash("123456")
-tipo_usuario = "Aluno"
+nome = "Administrador DeskTI"
+email = "admin@deskti.com"
+senha = generate_password_hash("1430748")
+tipo_usuario = "Administrador"
 
 sql = """
-INSERT INTO usuarios (nome, email, senha, tipo_usuario)
-VALUES (%s, %s, %s, %s)
+UPDATE usuarios
+SET senha = %s
+WHERE email = %s
 """
 
-valores = (nome, email, senha, tipo_usuario)
+valores = (senha, email)
 
 cursor.execute(sql, valores)
 banco.commit()

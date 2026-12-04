@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DeskTI - Consulta de Solicitações</title>
+
+    <link rel="stylesheet" href="/arquivos/src/FormEquipamentos/consulta.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>DeskTI</h1>
+        <p>Consulta de Solicitações Técnicas</p>
+    </header>
+
+    <main>
+        <a href="/painel" class="botao-voltar"> Voltar ao painel</a>
+        <h2>Solicitações cadastradas</h2>
+        <p>Acompanhe as solicitações registradas no sistema.</p>
+
+        <div class="tabela-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Solicitante</th>
+                        <th>Tipo</th>
+                        <th>Equipamento</th>
+                        <th>Descrição</th>
+                        <th>Status</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for solicitacao in solicitacoes %}
+
+                    <tr>
+                        <td>{{ solicitacao.id }}</td>
+                        <td>{{ solicitacao.solicitante }}</td>
+                        <td>{{ solicitacao.tipo }}</td>
+                        <td>{{ solicitacao.equipamento }}</td>
+                        <td>{{ solicitacao.descricao }}</td>
+
+                        <td>
+                            {% if solicitacao.status == "Pendente" %}
+                                <span class="pendente">{{ solicitacao.status }}</span>
+
+                            {% elif solicitacao.status == "Concluído" %}
+                                <span class="concluido">{{ solicitacao.status }}</span>
+
+                            {% elif solicitacao.status == "Em andamento" %}
+                                <span class="andamento">{{ solicitacao.status }}</span>
+
+                            {% else %}
+                                {{ solicitacao.status }}
+                            {% endif %}
+                        </td>
+
+                        <td>
+
+                            {% if admin %}
+
+                                <!-- AÇÕES DO ADMINISTRADOR -->
+
+                                <a href="/admin/editar-solicitacao/{{ solicitacao.id }}">
+                                    Editar
+                                </a>
+
+                                <form action="/admin/excluir-solicitacao/{{ solicitacao.id }}" method="POST">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <button type="submit">Excluir</button>
+                                </form>
+
+                            {% else %}
+
+                                <!-- AÇÕES DO ALUNO -->
+
+                                <a href="/editar-solicitacao/{{ solicitacao.id }}">
+                                    Editar
+                                </a>
+
+                                <form action="/excluir-solicitacao/{{ solicitacao.id }}" method="POST">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <button type="submit">Excluir</button>
+                                </form>
+
+                            {% endif %}
+
+                        </td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="7">
+                            Você ainda não possui solicitações cadastradas.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="footer">
+            DeskTI © 2026 | DSTI
+            <p>Sistema de gerenciamento de solicitações técnicas.</p>
+        </div>
+
+    </main>
+
+</body>
+
+</html>

@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DeskTI - Consulta de Agendamentos</title>
+
+    <link rel="stylesheet" href="/arquivos/FormAgendamento/consulta_agendamentos.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>DeskTI</h1>
+        <p>Consulta de Agendamentos Técnicos</p>
+    </header>
+
+    <main>
+        <a href="/painel" class="botao-voltar"> Voltar ao painel</a>
+
+        <h2>Agendamentos cadastrados</h2>
+        <p>Acompanhe os agendamentos registrados no sistema.</p>
+
+        <div class="tabela-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome</th>
+                        <th>E-mail</th>
+                        <th>Matrícula</th>
+                        <th>Telefone</th>
+                        <th>Serviço</th>
+                        <th>Data</th>
+                        <th>Horário</th>
+                        <th>Descrição</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for agendamento in agendamentos %}
+
+                    <tr>
+                        <td>{{ agendamento.id }}</td>
+                        <td>{{ agendamento.nome }}</td>
+                        <td>{{ agendamento.email }}</td>
+                        <td>{{ agendamento.matricula }}</td>
+                        <td>{{ agendamento.telefone }}</td>
+                        <td>{{ agendamento.servico }}</td>
+                        <td>{{ agendamento.data_agendamento }}</td>
+                        <td>{{ agendamento.horario }}</td>
+                        <td>{{ agendamento.descricao }}</td>
+
+                        <td>
+
+                            {% if admin %}
+
+                            <!-- AÇÕES DO ADMINISTRADOR -->
+
+                            <a href="/admin/editar-agendamento/{{ agendamento.id }}">
+                                Editar
+                            </a>
+
+                            <form action="/admin/excluir-agendamento/{{ agendamento.id }}" method="POST">
+
+                                <input
+                                    type="hidden"
+                                    name="csrf_token"
+                                    value="{{ csrf_token() }}"
+                                >
+
+                                <button type="submit">Excluir</button>
+
+                            </form>
+
+                            {% else %}
+
+                            <!-- AÇÕES DO ALUNO -->
+
+                            <a href="/editar-agendamento/{{ agendamento.id }}">
+                                Editar
+                            </a>
+
+                            <form action="/excluir-agendamento/{{ agendamento.id }}" method="POST">
+
+                                <input
+                                    type="hidden"
+                                    name="csrf_token"
+                                    value="{{ csrf_token() }}"
+                                >
+
+                                <button type="submit">Excluir</button>
+
+                            </form>
+
+                            {% endif %}
+
+                        </td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="10">
+                            Você ainda não possui agendamentos cadastrados.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="footer">
+            DeskTI © 2026 | DSTI
+            <p>Sistema de gerenciamento de agendamentos técnicos.</p>
+        </div>
+
+    </main>
+
+</body>
+
+</html>

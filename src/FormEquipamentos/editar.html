@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DeskTI - Editar Solicitação</title>
+
+    <link rel="stylesheet" href="/arquivos/src/FormEquipamentos/editar.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>DeskTI</h1>
+        <p>Editar Solicitação Técnica</p>
+    </header>
+
+    <main>
+
+        <h2>Atualizar solicitação</h2>
+        <p>Altere as informações necessárias abaixo.</p>
+
+        {% with mensagens = get_flashed_messages() %}
+            {% if mensagens %}
+                <div class="mensagem-erro">
+                    {% for mensagem in mensagens %}
+                        <p>{{ mensagem }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% if admin %}
+            <form action="/admin/editar-solicitacao/{{ solicitacao.id }}" method="POST">
+        {% else %}
+            <form action="/editar-solicitacao/{{ solicitacao.id }}" method="POST">
+        {% endif %}
+
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <label for="tipo">Tipo de solicitação:</label>
+            <select id="tipo" name="tipo" required>
+                <option value="">Selecione uma opção</option>
+
+                <option value="Reserva de equipamentos"
+                    {% if solicitacao.tipo == "Reserva de equipamentos" %}selected{% endif %}>
+                    Reserva de equipamentos
+                </option>
+
+                <option value="Relatar problema com equipamento"
+                    {% if solicitacao.tipo == "Relatar problema com equipamento" %}selected{% endif %}>
+                    Relatar problema com equipamento
+                </option>
+            </select>
+
+            <label for="equipamento">Equipamento:</label>
+            <input
+                type="text"
+                id="equipamento"
+                name="equipamento"
+                value="{{ solicitacao.equipamento }}"
+                required
+            >
+
+            <label for="descricao">Descrição:</label>
+            <textarea
+                id="descricao"
+                name="descricao"
+                required
+            >{{ solicitacao.descricao }}</textarea>
+
+            <label for="status">Status:</label>
+            <select id="status" name="status" required>
+                <option value="Pendente"
+                    {% if solicitacao.status == "Pendente" %}selected{% endif %}>
+                    Pendente
+                </option>
+
+                <option value="Em andamento"
+                    {% if solicitacao.status == "Em andamento" %}selected{% endif %}>
+                    Em andamento
+                </option>
+
+                <option value="Concluído"
+                    {% if solicitacao.status == "Concluído" %}selected{% endif %}>
+                    Concluído
+                </option>
+            </select>
+
+            <button type="submit">Salvar alterações</button>
+
+            {% if admin %}
+                <a href="/admin/solicitacoes">Cancelar</a>
+            {% else %}
+                <a href="/minhas-solicitacoes">Cancelar</a>
+            {% endif %}
+
+        </form>
+
+    </main>
+
+</body>
+</html>

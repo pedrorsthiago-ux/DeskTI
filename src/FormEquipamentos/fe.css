@@ -40,6 +40,31 @@ body {
     margin-top: 5px;
 }
 
+.botao-voltar {
+    display: block;
+    width: fit-content;
+    margin: 0 auto 22px auto;
+    padding: 10px 16px;
+    background: #FCEEF3;
+    color: #B85C80;
+    border: 1px solid #EBC6D5;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.botao-voltar:hover {
+    background: #D98EAD;
+    color: white;
+}
+
+.botao-voltar:hover {
+    background: #D98EAD;
+    color: white;
+}
+
 .form-group {
     margin-bottom: 20px;
 }
@@ -95,4 +120,17 @@ button:hover {
     margin-top: 22px;
     color: #A88C99;
     font-size: 12px;
+}
+
+.mensagem-sucesso {
+    width: 90%;
+    max-width: 700px;
+    margin: 20px auto;
+    padding: 15px;
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
 }

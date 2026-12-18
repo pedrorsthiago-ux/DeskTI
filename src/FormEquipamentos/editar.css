@@ -8,11 +8,11 @@
 body {
     font-family: Arial, sans-serif;
     background-color: #ffaeed;
-    color: #073829;
+    color: #670626;
 }
 
 header {
-    background-color: #073829;
+    background-color: #670626;
     color: white;
     text-align: center;
     padding: 25px;
@@ -66,7 +66,7 @@ textarea {
 }
 
 button {
-    background-color: #073829;
+    background-color: #670626;
     color: white;
     padding: 13px;
     border: none;
@@ -77,12 +77,12 @@ button {
 }
 
 button:hover {
-    background-color: #0e5e4e;
+    background-color: #670626;
 }
 
 form a {
     text-align: center;
-    color: #073829;
+    color: #670626;
     text-decoration: none;
     margin-top: 8px;
 }

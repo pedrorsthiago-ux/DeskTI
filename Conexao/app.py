@@ -89,6 +89,7 @@ def login():
         print(f"Erro ao realizar login: {erro}")
         return "Não foi possível realizar o login. Tente novamente.", 500
 
+
 # PAINEL PRINCIPAL
 
 @app.route("/painel", methods=["GET"])
@@ -96,10 +97,17 @@ def painel():
     if "usuario_id" not in session:
         return redirect("/")
 
+    tipo_usuario = session.get("tipo_usuario")
+
+    if tipo_usuario == "Aluno":
+        nome_exibido = "Aluno"
+    else:
+        nome_exibido = session.get("nome")
+
     return render_template(
         "Painel/painel.html",
-        nome=session.get("nome"),
-        tipo_usuario=session.get("tipo_usuario")
+        nome=nome_exibido,
+        tipo_usuario=tipo_usuario
     )
 
 # SAIR DA CONTA
@@ -685,7 +693,6 @@ def meus_agendamentos():
                 nome,
                 email,
                 matricula,
-                telefone,
                 servico,
                 data_agendamento,
                 horario,
@@ -714,7 +721,7 @@ def meus_agendamentos():
 # ABRIR EDICAO DE AGENDAMENTO - ADMINISTRADOR
 
 @app.route("/admin/editar-agendamento/<int:id>", methods=["GET"])
-def admin_abrir_edicao_agendamento(id):
+def abrir_edicao_agendamento(id):
 
     if "usuario_id" not in session:
         return redirect("/")
@@ -722,30 +729,19 @@ def admin_abrir_edicao_agendamento(id):
     if not usuario_administrador():
         return "Acesso não autorizado!", 403
 
+    banco = None
+    cursor = None
+
     try:
         banco = conectar_banco()
         cursor = banco.cursor(dictionary=True)
 
-        sql = """
-            SELECT
-                id,
-                nome,
-                email,
-                matricula,
-                telefone,
-                servico,
-                data_agendamento,
-                horario,
-                descricao
-            FROM agendamentos
-            WHERE id = %s
-        """
+        cursor.execute(
+            "SELECT * FROM agendamentos WHERE id = %s",
+            (id,)
+        )
 
-        cursor.execute(sql, (id,))
         agendamento = cursor.fetchone()
-
-        cursor.close()
-        banco.close()
 
         if not agendamento:
             return "Agendamento não encontrado!", 404
@@ -760,8 +756,14 @@ def admin_abrir_edicao_agendamento(id):
         print(f"Erro ao abrir edição do agendamento: {erro}")
         return "Não foi possível abrir a edição.", 500
 
+    finally:
+        if cursor:
+            cursor.close()
 
-# SALVAR EDICAO DE AGENDAMENTO - ADMINISTRADOR
+        if banco:
+            banco.close()
+
+#ADMIN EDITAR AGENDAMENTO
 
 @app.route("/admin/editar-agendamento/<int:id>", methods=["POST"])
 def admin_salvar_edicao_agendamento(id):
@@ -792,7 +794,6 @@ def admin_salvar_edicao_agendamento(id):
         nome = request.form.get("Nome", "").strip()
         email = request.form.get("Email", "").strip()
         matricula = request.form.get("Matricula", "").strip()
-        telefone = request.form.get("Telefone", "").strip()
         servico = request.form.get("Servico", "").strip()
         data = request.form.get("Data", "").strip()
         horario = request.form.get("Horario", "").strip()
@@ -802,7 +803,6 @@ def admin_salvar_edicao_agendamento(id):
             "nome": nome,
             "email": email,
             "matricula": matricula,
-            "telefone": telefone,
             "servico": servico,
             "data_agendamento": data,
             "horario": horario,
@@ -811,7 +811,6 @@ def admin_salvar_edicao_agendamento(id):
 
         def mostrar_erro(mensagem):
             flash(mensagem)
-
             return render_template(
                 "FormAgendamento/editar_agendamento.html",
                 agendamento=agendamento,
@@ -819,7 +818,7 @@ def admin_salvar_edicao_agendamento(id):
             ), 400
 
         if not all([
-            nome, email, matricula, telefone,
+            nome, email, matricula,
             servico, data, horario, descricao
         ]):
             return mostrar_erro("Preencha todos os campos obrigatórios!")
@@ -862,7 +861,6 @@ def admin_salvar_edicao_agendamento(id):
             SET nome = %s,
                 email = %s,
                 matricula = %s,
-                telefone = %s,
                 servico = %s,
                 data_agendamento = %s,
                 horario = %s,
@@ -870,7 +868,7 @@ def admin_salvar_edicao_agendamento(id):
             WHERE id = %s
             """,
             (
-                nome, email, matricula, telefone,
+                nome, email, matricula,
                 servico, data, horario, descricao, id
             )
         )
@@ -883,7 +881,7 @@ def admin_salvar_edicao_agendamento(id):
         if banco:
             banco.rollback()
 
-        print(f"Erro ao atualizar agendamento pelo administrador: {erro}")
+        print("Erro ao atualizar agendamento pelo administrador:", erro)
         return "Não foi possível atualizar o agendamento.", 500
 
     finally:
@@ -892,6 +890,7 @@ def admin_salvar_edicao_agendamento(id):
 
         if banco:
             banco.close()
+     
 
 # EXCLUIR AGENDAMENTO
 
@@ -990,7 +989,6 @@ def abrir_agendamento():
     return render_template("FormAgendamento/FA.html")
 
 
-
 # SALVAR AGENDAMENTO
 
 @app.route("/salvar-agendamento", methods=["POST"])
@@ -1000,36 +998,30 @@ def salvar_agendamento():
             return redirect("/")
 
         # RECEBER E TRATAR OS DADOS
-
         nome = request.form.get("Nome", "").strip()
         email = request.form.get("Email", "").strip()
         matricula = request.form.get("Matricula", "").strip()
-        telefone = request.form.get("Telefone", "").strip()
         servico = request.form.get("Servico", "").strip()
         data = request.form.get("Data", "").strip()
         horario = request.form.get("Horario", "").strip()
         descricao = request.form.get("Descricao", "").strip()
 
         # VERIFICAR CAMPOS OBRIGATORIOS
-
         if not all([
-            nome, email, matricula, telefone,
+            nome, email, matricula,
             servico, data, horario, descricao
         ]):
             return "Preencha todos os campos obrigatórios!", 400
 
         # VALIDAR NOME
-
         if len(nome) < 5:
             return "O nome deve possuir pelo menos 5 caracteres!", 400
 
         # VALIDAR EMAIL
-
         if "@" not in email or "." not in email.split("@")[-1]:
             return "Informe um e-mail válido!", 400
 
         # VALIDAR SERVICO
-
         servicos_permitidos = [
             "manutencao",
             "internet",
@@ -1042,14 +1034,12 @@ def salvar_agendamento():
             return "Tipo de atendimento inválido!", 400
 
         # VALIDAR DATA
-
         try:
             datetime.strptime(data, "%Y-%m-%d")
         except ValueError:
             return "Data inválida!", 400
 
         # VALIDAR HORARIO
-
         horarios_permitidos = [
             "08:00",
             "09:00",
@@ -1063,12 +1053,10 @@ def salvar_agendamento():
             return "Horário inválido!", 400
 
         # VALIDAR DESCRICAO
-
         if len(descricao) > 900:
             return "A descrição deve ter no máximo 900 caracteres!", 400
 
         # CONECTAR AO BANCO
-
         banco = conectar_banco()
         cursor = banco.cursor()
 
@@ -1084,7 +1072,7 @@ def salvar_agendamento():
             nome,
             email,
             matricula,
-            telefone,
+            "",
             servico,
             data,
             horario,

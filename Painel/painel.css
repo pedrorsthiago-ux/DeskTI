@@ -8,14 +8,14 @@
 body {
     font-family: Arial, sans-serif;
     background-color: #FFF8FA;
-    color: #25413F;
+    color: #670626;
     min-height: 100vh;
 }
 
 /* CABEÇALHO */
 
 .cabecalho {
-    background-color: #075B58;
+    background-color: #670626;
     color: white;
     padding: 22px 7%;
     display: flex;
@@ -36,7 +36,7 @@ body {
 .identidade p {
     font-size: 12px;
     margin-top: 4px;
-    color: #DCEFE9;
+    color: #68243b;
 }
 
 .usuario {
@@ -54,13 +54,13 @@ body {
 
 .usuario-info span {
     font-size: 12px;
-    color: #DCEFE9;
+    color: #6d2c42;
 }
 
 .botao-sair {
     text-decoration: none;
     background-color: #F6B8D0;
-    color: #075B58;
+    color: #670626;
     padding: 10px 20px;
     border-radius: 8px;
     font-weight: bold;
@@ -89,7 +89,7 @@ body {
 }
 
 .subtitulo {
-    color: #075B58;
+    color: #670626;
     font-size: 12px;
     font-weight: bold;
     letter-spacing: 2px;
@@ -97,13 +97,13 @@ body {
 }
 
 .boas-vindas h2 {
-    color: #075B58;
+    color: #670626;
     font-size: 30px;
     margin-bottom: 12px;
 }
 
 .boas-vindas > p:last-child {
-    color: #365C58;
+    color: #670626;
     line-height: 1.6;
 }
 
@@ -118,13 +118,13 @@ body {
 }
 
 .titulo-secao h2 {
-    color: #075B58;
+    color: #670626;
     font-size: 23px;
     margin-bottom: 7px;
 }
 
 .titulo-secao p {
-    color: #71827F;
+    color: #7e495b;
     font-size: 14px;
 }
 
@@ -149,7 +149,7 @@ body {
 .cartao:hover {
     transform: translateY(-5px);
     border-color: #F6B8D0;
-    box-shadow: 0 8px 22px rgba(7, 91, 88, 0.08);
+    box-shadow: 0 8px 22px #7e495b;
 }
 
 .icone {
@@ -165,13 +165,13 @@ body {
 }
 
 .cartao h3 {
-    color: #075B58;
+    color: #670626;
     font-size: 18px;
     margin-bottom: 10px;
 }
 
 .cartao p {
-    color: #71827F;
+    color: #814156;
     font-size: 14px;
     line-height: 1.6;
     margin-bottom: 18px;
@@ -186,7 +186,7 @@ body {
 /* ÁREA ADMINISTRATIVA */
 
 .administrativa {
-    background-color: #DCEFE9;
+    background-color: #ffc3db;
     padding: 28px;
     border-radius: 16px;
 }
@@ -198,7 +198,7 @@ body {
 /* RODAPÉ */
 
 footer {
-    background-color: #075B58;
+    background-color: #670626;
     color: #DCEFE9;
     text-align: center;
     padding: 20px;

@@ -8,11 +8,11 @@
 body {
     font-family: Arial, sans-serif;
     background-color: #ffaeed;
-    color: #073829;
+    color: #670626;
 }
 
 header {
-    background-color: #073829;
+    background-color: #670626;
     color: white;
     text-align: center;
     padding: 25px;
@@ -55,7 +55,7 @@ th, td {
 }
 
 th {
-    background-color: #073829;
+    background-color: #670626;
     color: white;
 }
 
@@ -65,7 +65,7 @@ tr:hover {
 
 td a {
     display: inline-block;
-    background-color: #0e5e4e;
+    background-color: #670626;
     color: white;
     padding: 8px 12px;
     border-radius: 5px;
@@ -111,7 +111,7 @@ td a:hover {
     width: fit-content;
     margin-bottom: 20px;
     padding: 10px 16px;
-    background-color: #073829;
+    background-color: #670626;
     color: white;
     border-radius: 8px;
     text-decoration: none;
@@ -121,5 +121,5 @@ td a:hover {
 }
 
 .botao-voltar:hover {
-    background-color: #0e5e4e;
+    background-color: #670626;
 }

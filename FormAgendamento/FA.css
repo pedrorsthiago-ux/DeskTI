@@ -7,11 +7,11 @@
 body {
     font-family: Arial, sans-serif;
     background-color: #fbd3e9;
-    color: #135a61;
+    color: #670626;
 }
 
 header {
-    background-color: #12615d;
+    background-color: #670626;
     color: #FFFFFF;
     text-align: center;
     padding: 25px;
@@ -156,7 +156,7 @@ footer {
     margin: 0 auto 20px;
     padding: 15px;
     background-color: #d4edda;
-    color: #155724;
+    color: #670626;
     border: 1px solid #c3e6cb;
     border-radius: 8px;
     text-align: center;

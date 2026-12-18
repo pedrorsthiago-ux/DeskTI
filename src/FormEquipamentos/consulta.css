@@ -11,7 +11,7 @@ body {
 }
 
 header {
-    background-color: #073829;
+    background-color: #670626;
     color: white;
     padding: 25px;
 }
@@ -53,7 +53,7 @@ th, td {
 }
 
 th {
-    background-color: #0a4733;
+    background-color: #670626;
     color: white;
 }
 
@@ -88,7 +88,7 @@ tr:nth-child(even) {
     width: fit-content;
     margin-bottom: 20px;
     padding: 10px 16px;
-    background-color: #073829;
+    background-color: #670626;
     color: white;
     border-radius: 8px;
     text-decoration: none;
@@ -98,5 +98,5 @@ tr:nth-child(even) {
 }
 
 .botao-voltar:hover {
-    background-color: #0e5e4e;
+    background-color: #670626;
 }

@@ -100,7 +100,7 @@ textarea {
 button {
     width: 100%;
     padding: 15px;
-    background: #2b6b60;
+    background: #670626;
     color: #c9c5c8;
     border: none;
     border-radius: 8px;
@@ -128,7 +128,7 @@ button:hover {
     margin: 20px auto;
     padding: 15px;
     background-color: #d4edda;
-    color: #155724;
+    color: #670626;
     border: 1px solid #c3e6cb;
     border-radius: 8px;
     text-align: center;
